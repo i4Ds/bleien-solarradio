@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleien Solar Radio Data — FHNW</title>
+<meta name="description" content="FHNW archive of solar radio observations from the Bleien Radio Observatory: quicklooks, FITS files, burst lists, and instrument documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #fde70e;
+    --ink: #141414;
+    --muted: #3d3d3d;
+    --line: #e6e6e6;
+    --soft: #f6f6f6;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -40px;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0.5rem 0.8rem;
+    z-index: 20;
+  }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
+    gap: 1rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; max-width: 100%; }
+  .brand img { height: auto; max-height: 48px; width: auto; max-width: 100%; display: block; }
+  .brand span { font-size: 0.78rem; line-height: 1.25; max-width: 16rem; }
+  .yellow-bar {
+    background: var(--yellow);
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+  }
+  .yellow-bar strong { font-size: 1.05rem; font-weight: 600; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.35rem;
+    padding: 0.95rem 0 0.2rem;
+    font-size: 0.98rem;
+  }
+  .nav a {
+    text-decoration: none;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid transparent;
+  }
+  .nav a:hover, .nav a:focus-visible { border-bottom-color: var(--ink); }
+  .hero { margin-top: 1.4rem; }
+  .hero-photo {
+    position: relative;
+    height: min(52vw, 460px);
+    min-height: 240px;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+  }
+  .hero-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(440px, 92%);
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    padding: 1.15rem 1.35rem 1.25rem;
+  }
+  .hero-caption strong { display: block; font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
+  .hero-caption span { display: block; margin-top: 0.25rem; color: #f3f3f3; }
+  h1 {
+    font-size: clamp(3.2rem, 7vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    margin: 1.6rem 0 1rem;
+  }
+  .lead {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    max-width: 46rem;
+    margin: 0 0 1.6rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2.4rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 12.6rem;
+    min-height: 36px;
+    padding: 0 0.9rem;
+    border-radius: 6px;
+    background: var(--yellow);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(0.96); }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin: 0 0 1rem;
+  }
+  .facts div { padding: 1rem 1rem 1.1rem 0; }
+  .facts strong { display: block; font-size: 1.35rem; letter-spacing: -0.03em; }
+  .facts span { color: var(--muted); font-size: 0.92rem; }
+  section { padding: 3.4rem 0 0.4rem; }
+  section h2 {
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    font-weight: 800;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+  }
+  section h2::after {
+    content: "";
+    display: block;
+    width: 3.25rem;
+    height: 0.28rem;
+    margin-top: 0.48rem;
+    background: var(--yellow);
+  }
+  .intro { max-width: 44rem; color: var(--muted); margin: 0 0 0.4rem; }
+  .entries {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.5rem;
+    margin-top: 1.1rem;
+  }
+  .entry {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    padding: 1.05rem 0 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .entries .entry:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .entry .when {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .entry strong { display: block; font-size: 1.15rem; letter-spacing: -0.02em; }
+  .entry p { margin: 0.25rem 0 0; color: var(--muted); }
+  .entry:hover { background: linear-gradient(90deg, var(--yellow), transparent 70%); }
+  .entry:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .note {
+    background: var(--soft);
+    padding: 1rem 1.15rem;
+    margin-top: 1.2rem;
+    max-width: 50rem;
+  }
+  footer {
+    margin-top: 4rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 2.6rem 0 2rem;
+  }
+  footer a { color: var(--yellow); }
+  .foot {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 2rem;
+  }
+  footer h2 {
+    font-size: 1.35rem;
+    margin: 0 0 0.7rem;
+    letter-spacing: -0.02em;
+  }
+  footer p { margin: 0 0 0.7rem; color: #e8e8e8; }
+  .history {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+  .history img { height: 36px; width: auto; background: #fff; padding: 0.35rem 0.5rem; }
+  .history p { margin: 0; max-width: 46rem; }
+  .fine { margin-top: 1.4rem; color: #bdbdbd; font-size: 0.85rem; }
+  @media (max-width: 800px) {
+    .wrap { width: min(var(--max), calc(100% - 28px)); }
+    .hero-photo { height: 280px; min-height: 280px; }
+    .hero-caption { width: 100%; padding: 0.9rem 1rem 1rem; }
+    .hero-caption strong { font-size: 1.3rem; }
+    .actions { gap: 0.5rem; }
+    .facts, .entries, .foot { grid-template-columns: 1fr; }
+    .facts div { padding-right: 0; border-top: 1px solid var(--line); }
+    .facts div:first-child { border-top: 0; }
+    .entries .entry:nth-last-child(-n+2) { border-bottom: 0; }
+    .entries .entry:last-child { border-bottom: 1px solid var(--line); }
+    .history { align-items: flex-start; flex-direction: column; }
+    h1 { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="https://www.fhnw.ch/en/computer-science">
+      <img src="FHNW_HSI-en.png" alt="FHNW School of Computer Science">
+    </a>
+  </div>
+  <div class="yellow-bar">
+    <div class="wrap"><strong>Institute for Data Science</strong></div>
+  </div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <a href="#quicklooks">Quicklooks</a>
+      <a href="#archive">Archive</a>
+      <a href="#bursts">Burst lists</a>
+      <a href="#ecallisto">e-Callisto</a>
+      <a href="#ancillary">Ancillary data</a>
+      <a href="#tools">Tools</a>
+      <a href="#docs">Documentation</a>
+      <a href="#outreach">Outreach</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap hero">
+    <div class="hero-photo">
+      <img src="data/pretty-pictures/bleien/antboth1.jpg" alt="The two Bleien dishes in the field at the observatory">
+      <div class="hero-caption">
+        <strong>Bleien Observatory</strong>
+        <span>Solar radio archive operated by FHNW</span>
+      </div>
+    </div>
+    <h1>Bleien Solar Radio Data</h1>
+    <p class="lead">FHNW keeps the digital record of the Bleien Radio Observatory, as well as the archive from the e-Callisto network: flare quicklooks, FITS files, burst lists, and notes for each spectrometer.</p>
+    <div class="actions">
+      <a class="btn" href="callistoQuicklooks/">Open the quicklooks</a>
+      <a class="btn" href="data/2002-20yy_Callisto/">Browse the FITS archive</a>
+      <a class="btn" href="data/BurstLists/2010-yyyy_Monstein/">Open the burst list</a>
+      <a class="btn" href="https://flaresense.ch/">Open FlareSense</a>
+    </div>
+    <div class="facts">
+      <div><strong>121</strong><span>Observing locations</span></div>
+      <div><strong>143</strong><span>Spectrometer installations</span></div>
+      <div><strong>10–5000 MHz</strong><span>Frequency coverage</span></div>
+      <div><strong>1972–today</strong><span>Burst lists from 1972, FITS files from 1978</span></div>
+    </div>
+  </div>
+
+  <section id="quicklooks">
+    <div class="wrap">
+      <h2>Quicklooks</h2>
+      <p class="intro">Pictures of the spectra, for a first look. The FITS files can be accessed next to the plots in the same browser.</p>
+      <div class="entries">
+        <a class="entry" href="callistoQuicklooks/">
+          <span class="when">1978 – today</span>
+          <strong>Radio bursts quicklooks</strong>
+          <p>Phoenix-3, Phoenix-4, and e-Callisto, between 10 and 5000 MHz, including the FITS files.</p>
+        </a>
+        <a class="entry" href="data/1998-2009_quickviews/">
+          <span class="when">1998 – today</span>
+          <strong>Daily spectral overviews</strong>
+          <p>One spectrum per instrument per day. This is the daily overview linked from e-Callisto.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="wrap">
+      <h2>Data archive</h2>
+      <p class="intro">The files themselves. The quicklook browser is the comfortable way in. These directories are the same tree the browsers and scripts already use.</p>
+      <div class="entries">
+        <a class="entry" href="data/2002-20yy_Callisto/">
+          <span class="when">1978 – today</span>
+          <strong>Ikarus, Phoenix, and e-Callisto</strong>
+          <p>Flare observations with Ikarus, Phoenix-2, Phoenix-3, Phoenix-4, and e-Callisto, from 20 to 5000 MHz.</p>
+        </a>
+        <a class="entry" href="data/Bursts/">
+          <span class="when">Selected events</span>
+          <strong>Burst collection</strong>
+          <p>List of bursts assembled by Andreas Wassmer.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="bursts">
+    <div class="wrap">
+      <h2>Burst lists</h2>
+      <p class="intro">The catalogues that were compiled from the spectrometers. The Bleien lists were included in the NOAA Geophysical Data Reports from 1974 to 2009.</p>
+      <div class="entries">
+        <a class="entry" href="data/BurstLists/2010-yyyy_Monstein/">
+          <span class="when">2010 onward</span>
+          <strong>Current burst list</strong>
+          <p>Phoenix-3 and e-Callisto bursts, by year, including 2026. Compiled by C. Monstein.</p>
+        </a>
+        <a class="entry" href="data/1972-1992_Daedalus">
+          <span class="when">1972 – 1992</span>
+          <strong>Daedalus</strong>
+          <p>Radio bursts from 100 to 1000 MHz. Compiled by A. O. Benz.</p>
+        </a>
+        <a class="entry" href="data/BurstLists/1998-2010_Benz">
+          <span class="when">1998 – 2010</span>
+          <strong>Phoenix-2 and Phoenix-3</strong>
+          <p>Radio bursts from 100 to 3000 MHz and from 100 to 5000 MHz. Compiled by A. O. Benz.</p>
+        </a>
+        <a class="entry" href="https://www.ngdc.noaa.gov/stp/solar/sgd.html">
+          <span class="when">1974 – 2009</span>
+          <strong>NOAA Geophysical Data Reports</strong>
+          <p>The reports that carried the Bleien burst lists.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecallisto">
+    <div class="wrap">
+      <h2>e-Callisto</h2>
+      <p class="intro">The international network whose files are archived here. These pages describe the instruments, the stations, and the products built from the same observations.</p>
+      <div class="entries">
+        <a class="entry" href="https://www.e-callisto.org/">
+          <span class="when">Network</span>
+          <strong>e-Callisto home</strong>
+          <p>The international network of solar radio spectrometers.</p>
+        </a>
+        <a class="entry" href="https://www.e-callisto.org/Data/data.html">
+          <span class="when">Data</span>
+          <strong>Network data</strong>
+          <p>How the observations are organised and where they are published.</p>
+        </a>
+        <a class="entry" href="data/1998-2009_quickviews/">
+          <span class="when">Daily</span>
+          <strong>Daily spectral overviews</strong>
+          <p>The daily overview listed on the e-Callisto data page: one spectrum per instrument per day.</p>
+        </a>
+        <a class="entry" href="https://www.e-callisto.org/stations.html">
+          <span class="when">Stations</span>
+          <strong>Station list</strong>
+          <p>The instruments that contribute to the network.</p>
+        </a>
+        <a class="entry" href="https://www.e-callisto.org/Products/Products.html">
+          <span class="when">Products</span>
+          <strong>Derived products</strong>
+          <p>Plots and compilations made from the network observations.</p>
+        </a>
+        <a class="entry" href="https://www.e-callisto.org/documents.html">
+          <span class="when">Documents</span>
+          <strong>Network documents</strong>
+          <p>Notes and reports for the spectrometers and the archive.</p>
+        </a>
+        <a class="entry" href="https://www.e-callisto.org/Qualification/applidocs.html">
+          <span class="when">Instruments</span>
+          <strong>Station qualification</strong>
+          <p>Frequency coverage and status of the individual instruments.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ancillary">
+    <div class="wrap">
+      <h2>Ancillary data</h2>
+      <div class="entries">
+        <a class="entry" href="data/Journals">
+          <span class="when">1997 onward</span>
+          <strong>Observatory log books</strong>
+          <p>Visits, instrument condition, maintenance, and technical work at Bleien.</p>
+        </a>
+        <a class="entry" href="data/1998-20yy_EnvironmentalData/">
+          <span class="when">1998 onward</span>
+          <strong>Environmental data</strong>
+          <p>Plots and the raw files.</p>
+        </a>
+        <a class="entry" href="https://maps.google.com/maps?t=h&amp;hl=de&amp;ie=UTF8&amp;ll=47.341062,8.112674&amp;spn=0.022072,0.020857&amp;z=15">
+          <span class="when">Location</span>
+          <strong>Bleien on the map</strong>
+          <p>The observatory site.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Analysis tools</h2>
+      <p class="intro">Current tools that read this archive, then the older packages for editing and for publication plots.</p>
+      <div class="entries">
+        <a class="entry" href="https://github.com/i4Ds/ecallisto_ng">
+          <span class="when">Python</span>
+          <strong>ecallisto_ng</strong>
+          <p>FHNW package for fetching, processing, and plotting e-Callisto spectrograms.</p>
+        </a>
+        <a class="entry" href="https://pypi.org/project/ecallisto-ng/">
+          <span class="when">Install</span>
+          <strong>ecallisto-ng on PyPI</strong>
+          <p>The released Python package: pip install ecallisto-ng.</p>
+        </a>
+        <a class="entry" href="https://flaresense.ch/">
+          <span class="when">FHNW</span>
+          <strong>FlareSense</strong>
+          <p>Automatic detection of solar radio bursts in the e-Callisto spectrograms.</p>
+        </a>
+        <a class="entry" href="https://github.com/i4Ds/FlareSense-v2">
+          <span class="when">Code</span>
+          <strong>FlareSense source</strong>
+          <p>Training and prediction code for the burst detector.</p>
+        </a>
+        <a class="entry" href="https://astrodoncel.uah.es/dashboard/index.php">
+          <span class="when">Universidad de Alcalá</span>
+          <strong>DEARCE</strong>
+          <p>Burst search and cross-match dashboard from the Spanish e-Callisto group at Astrodoncel.</p>
+        </a>
+        <a class="entry" href="https://link.springer.com/article/10.1007/s11207-023-02171-0">
+          <span class="when">2023</span>
+          <strong>DEARCE method</strong>
+          <p>The Solar Physics paper on automatic burst detection in solar radio spectrograms.</p>
+        </a>
+        <a class="entry" href="https://www.lmsal.com/solarsoft">
+          <span class="when">IDL</span>
+          <strong>SolarSoft</strong>
+          <p>The Bleien routines are in SolarSoft. Update them with <code>ssw_update, /eth</code>.</p>
+        </a>
+        <a class="entry" href="data/documentation/phoenix_howto.html">
+          <span class="when">Startup</span>
+          <strong>How to start the IDL tools</strong>
+          <p>Command-line use, written by A. Csillaghy.</p>
+        </a>
+        <a class="entry" href="data/documentation/rappview_help.html">
+          <span class="when">Windows</span>
+          <strong>rappview</strong>
+          <p>Add <code>fhnw</code> to the instruments in the startup file. Suited to editing and to figures for publication.</p>
+        </a>
+        <a class="entry" href="data/JavaViewers">
+          <span class="when">Java</span>
+          <strong>Spectrogram viewers</strong>
+          <p>viewer1_04delta.jar for Phoenix-2, jv_20070109.jar for Phoenix-3 and e-Callisto. Written by P. Messmer.</p>
+        </a>
+      </div>
+      <p class="note">rappview cannot open the archive directly. Download the FITS file first, then open it locally. The Java viewers are fast to install and are meant for a quick look, not for a published figure.</p>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <h2>Documentation</h2>
+      <p class="intro">What each spectrometer was, and where the file names come from.</p>
+      <div class="entries">
+        <a class="entry" href="data/readme.txt">
+          <span class="when">File names</span>
+          <strong>Name definitions</strong>
+          <p>How the files are named, for every generation of spectrograph at Bleien.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/daedalus.pdf">
+          <span class="when">Instrument</span>
+          <strong>Daedalus</strong>
+          <p>Description and first results.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/ikarus.pdf">
+          <span class="when">Instrument</span>
+          <strong>Ikarus</strong>
+          <p>Description and first results.</p>
+        </a>
+        <a class="entry" href="https://ui.adsabs.harvard.edu/abs/1991SoPh..133..385B">
+          <span class="when">1991</span>
+          <strong>Phoenix</strong>
+          <p>Description and first results, on ADS.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/phoenix-2.pdf">
+          <span class="when">Instrument</span>
+          <strong>Phoenix-2</strong>
+          <p>Description and first results.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/phoenix3.pdf">
+          <span class="when">Technical report</span>
+          <strong>Phoenix-3</strong>
+          <p>Description and first results.</p>
+        </a>
+        <a class="entry" href="https://ui.adsabs.harvard.edu/abs/2005SoPh..226..143B">
+          <span class="when">2005</span>
+          <strong>Callisto</strong>
+          <p>Description and first results, on ADS.</p>
+        </a>
+        <a class="entry" href="https://ui.adsabs.harvard.edu/abs/2009EM%26P..104..277B">
+          <span class="when">2009</span>
+          <strong>e-Callisto</strong>
+          <p>Description and first results, on ADS.</p>
+        </a>
+        <a class="entry" href="https://doi.org/10.3929/ethz-b-000157338">
+          <span class="when">PDF copy</span>
+          <strong>e-Callisto paper</strong>
+          <p>The same 2009 paper, in the ETH Zurich Research Collection.</p>
+        </a>
+        <a class="entry" href="https://e-callisto.org/">
+          <span class="when">Network</span>
+          <strong>e-Callisto</strong>
+          <p>The international network of solar radio spectrometers.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/Highlights.pdf">
+          <span class="when">1979 – 2011</span>
+          <strong>Science highlights</strong>
+          <p>A short account of the scientific results.</p>
+        </a>
+        <a class="entry" href="data/Descriptions/publis.pdf">
+          <span class="when">1971 – 2011</span>
+          <strong>Publications</strong>
+          <p>The publication list for those years.</p>
+        </a>
+        <a class="entry" href="RAG%20History.pdf">
+          <span class="when">History</span>
+          <strong>Radio astronomy at ETH Zurich</strong>
+          <p>The earlier history of the group, before the archive moved to FHNW.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="outreach">
+    <div class="wrap">
+      <h2>Outreach</h2>
+      <div class="entries">
+        <a class="entry" href="data/acoustic/radiosound.html">
+          <span class="when">1999</span>
+          <strong>Bursts as sound</strong>
+          <p>An acoustic presentation of solar bursts, by P. Messmer.</p>
+        </a>
+        <a class="entry" href="data/pretty-pictures/">
+          <span class="when">Photographs</span>
+          <strong>Pictures</strong>
+          <p>The observatory, the instruments, and spectra.</p>
+        </a>
+        <a class="entry" href="data/pretty-pictures/bleien/19991201movie.gif">
+          <span class="when">One day</span>
+          <strong>Antenna, 24 hours</strong>
+          <p>A day in the life of the dish.</p>
+        </a>
+        <a class="entry" href="http://e-callisto.blogspot.com/">
+          <span class="when">Network</span>
+          <strong>e-Callisto blog</strong>
+          <p>Notes from the international network.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>FHNW</h2>
+        <p>Fachhochschule Nordwestschweiz<br>Institute for Data Science<br>André Csillaghy</p>
+        <p>Web service: <a href="mailto:support.cs.technik@fhnw.ch">support.cs.technik@fhnw.ch</a></p>
+      </div>
+      <div>
+        <h2>Data and instruments</h2>
+        <p>e-Callisto and Phoenix-3<br>Christian Monstein<br><a href="mailto:cmonstein@swissonline.ch">cmonstein@swissonline.ch</a></p>
+      </div>
+      <div>
+        <h2>Science use</h2>
+        <p>Arnold O. Benz, FHNW<br><a href="mailto:arnold.benz@fhnw.ch">arnold.benz@fhnw.ch</a></p>
+        <p><a href="https://iswi-secretariat.org/">ISWI</a> · <a href="https://e-callisto.org/">e-Callisto</a></p>
+      </div>
+    </div>
+    <div class="history">
+      <img src="eth_logo_print.png" alt="ETH Zurich">
+      <p>The Institute for Astronomy at <a href="https://www.astro.phys.ethz.ch/">ETH Zurich</a> operated the Bleien Radio Observatory from 1979. In 2010 the heliophysics group moved to FHNW. FHNW now holds the archive and the analysis software. <a href="RAG%20History.pdf">History of radio astronomy at ETH Zurich</a>.</p>
+    </div>
+    <p class="fine">Page rebuilt December 2026. Previous page: 2014, last text edit 27 September 2026. The data directories and the quicklook browser are unchanged.</p>
+  </div>
+</footer>
+</body>
+</html>

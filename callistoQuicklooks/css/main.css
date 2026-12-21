@@ -1,0 +1,105 @@
+/*
+ * Stylesheet document for the callisto quicklooks web application.
+ * Author: michael@haspra.ch
+ * Created: May 2011
+ */
+
+/*
+ * General settings.
+ */
+body {
+    font-family: Arial, "MS Trebuchet", sans-serif;
+}
+tr {
+    background-color: #FFFFFF;
+}
+td {
+    font-size: 90%;
+}
+caption {
+    border-bottom: solid 1px #DDDDDD;
+}
+error {
+    color: red;
+}
+/*
+ * Header
+ */
+#header {
+    height: 32px;
+    border-bottom: solid 1px #DDDDDD;
+    width: 100%;
+}
+#headerPathField {
+    height: 22px;
+    width: 15%;
+    float: left;
+    font-size: 90%;
+    padding-top: 10px;
+}
+#headerTitleField {
+    width: 70%;
+    float: left;
+    font-size: 150%;
+    text-align: center;
+}
+#headerCalendarField {
+    height: 100%;
+    width: 15%;
+    float: left;
+    text-align: right;
+    font-size: 90%;
+}
+/*
+ * Browse pages
+ */
+#daysTable {
+    width: 150px;
+    text-align: left;
+    margin-top: 20px;
+    margin-left: 20px;
+    float: left;
+}
+#calendarContainer {
+    margin-top: 20px;
+    margin-right: 20px;
+    float: right;
+}
+#browseContainer {
+    width: 800px;
+    background-color: #F7F9FB;
+    border-bottom: 1px solid #EEEEEE;
+    border-left: 1px solid #EEEEEE;
+    border-right: 1px solid #EEEEEE;
+    overflow: auto;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 5px;
+}
+#welcomeMessage {
+    width: 700px;
+    border: 1px solid #DDDDDD;
+    overflow: auto;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    font-size: 90%;
+}
+/*
+ * Files page
+ */
+#filesTable {
+    margin-top:5px;
+}
+#smallImage {
+    border: 1px solid #DDDDDD;
+    position: fixed;
+    width: 950px;
+    top: 60px;
+    left: 550px;
+}
+img {
+    /*We cannot use max-width:100% because IE doesn't like it :(*/
+    width: 950px;
+}

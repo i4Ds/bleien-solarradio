@@ -1,0 +1,462 @@
+#LyX 1.6.9 created this file. For more info see http://www.lyx.org/
+\lyxformat 345
+\begin_document
+\begin_header
+\textclass article
+\use_default_options true
+\language english
+\inputencoding auto
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_amsmath 1
+\use_esint 1
+\cite_engine basic
+\use_bibtopic false
+\paperorientation portrait
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\defskip medskip
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\author "" 
+\author "" 
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Callisto Quicklooks User and Developer Documentation
+\end_layout
+
+\begin_layout Author
+Michael Haspra, michael@haspra.ch
+\end_layout
+
+\begin_layout Date
+May 2011
+\end_layout
+
+\begin_layout Abstract
+This document contains the documentation for the usage and further development
+ of the simple callisto quicklooks application.
+\end_layout
+
+\begin_layout Part
+Resources
+\end_layout
+
+\begin_layout Standard
+Together with this documentation you should have a directory that looks
+ as follows:
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+callistoQuicklooks
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+doc
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+
+\size small
+callistoQuicklooksDocumentation.lyx
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+callistoQuicklooksDocumentation.pdf
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+quicklooksGeneration
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+createQuicklooks.py
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+fits_to_png.pro
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+web
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+css
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+main.css
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+js
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+jquery-1.6.min.js
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+main.js
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+yui
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+...
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+content.php
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+header.php
+\end_layout
+
+\begin_layout LyX-Code
+\paragraph_spacing single
+
+\size small
+index.php
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Part
+User Documentation
+\end_layout
+
+\begin_layout Standard
+The quicklooks application consists of two modules.
+ (1) The quicklooks generation module and (2) the web module.
+\end_layout
+
+\begin_layout Section
+Preparation
+\end_layout
+
+\begin_layout Standard
+To use the following modules you need to install python, IDL and a webserver
+ with PHP.
+\end_layout
+
+\begin_layout Section
+Quicklooks Generation Module
+\end_layout
+
+\begin_layout Standard
+This module is used to generate a series of png-quicklooks out of .fits or
+ .fit.gz files.
+ To use it, you need the following files:
+\end_layout
+
+\begin_layout Enumerate
+createQuicklooks.py - This python script takes two parameters (an input and
+ an output directory).
+ It scans the input directory for .fit and .fit.gz files and checks for every
+ file if a png exists in the output directory.
+ If no png exists it creates one.
+ Thereby the directory structure of subdirectories is also copied.
+\end_layout
+
+\begin_layout Enumerate
+fits_to_png.sav - This is the IDL save file that is responsible to create
+ a png out of the fits file.
+ This file may not yet exist on your computer, to create it apply the following
+ steps.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Chose any non corrupt fits file that you have on your computer.
+ (e.g.
+ /date/fits/myFile.fit.gz)
+\end_layout
+
+\begin_layout Enumerate
+Open the directory where the fits_to_png.pro routine is saved.
+\end_layout
+
+\begin_layout Enumerate
+Type the following instructions:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+1: /home/haspra/callistoQuicklooks/quicklooksGeneration> sswidl
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+2: IDL> files = ['/date/fits/myFile.fit.gz', '/date/fits/myFile.fit.gz.png']
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+3: IDL> fits_to_png, files
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+4: IDL> resolve_all, /continue_on_errors
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+5: IDL>
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+6: IDL>
+\end_layout
+
+\begin_layout Standard
+These instructions create the fits_to_png.sav file.
+ If statement 3 reports an error you maybe need to take another fits-file.
+ Statement 4 may throw an error because it can not resolve all functions.
+ This is usually not a problem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+To now use the module type the following:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+/home/haspra/callistoQuicklooks/quicklooksGeneration>
+\size default
+python createQuicklooks.py inputPath outputPath
+\end_layout
+
+\begin_layout Standard
+where 
+\emph on
+inputPath
+\emph default
+ points to the directory with your fits files and 
+\emph on
+outputPath
+\emph default
+ points to a directory where you want to have the quicklooks (remember,
+ all subdirectories are copied).
+ Be aware that the generation can take quite long (approximately a day for
+ one year) because there are a lot of fits files in the callisto archive.
+\end_layout
+
+\begin_layout Section
+Web Module
+\end_layout
+
+\begin_layout Standard
+To use the web module you have to perform the following tasks:
+\end_layout
+
+\begin_layout Enumerate
+Prepare a directory on your webserver to save the application.
+\end_layout
+
+\begin_layout Enumerate
+add a softlink to the data directory (example: data -> /data/radio/callisto)
+ with the name data.
+ (If you want to use a different name for this link you have to edit the
+ path in content.php)
+\end_layout
+
+\begin_layout Enumerate
+add a softlink to the quicklooks directory (example: qkl -> /data/radio/qkl)
+ with the name qkl.
+ (If you want to use a different name for this link you have to edit the
+ path in content.php)
+\end_layout
+
+\begin_layout Enumerate
+Copy all files and directories contained in the directory 
+\begin_inset Quotes eld
+\end_inset
+
+web
+\begin_inset Quotes erd
+\end_inset
+
+ into the prepared directory on your webserver.
+\end_layout
+
+\begin_layout Part
+Developer Documentation
+\end_layout
+
+\begin_layout Standard
+This part gives a quick introduction in the code of the application.
+ It should provide an overview, the details are commented directly in the
+ code.
+\end_layout
+
+\begin_layout Section
+Quicklooks generation module
+\end_layout
+
+\begin_layout Standard
+The quicklooks generation works as follows:
+\end_layout
+
+\begin_layout Itemize
+In createQuickloos.py
+\begin_inset Newline newline
+\end_inset
+
+First an input directory is scanned and for every file it is checked if
+ a png exists in the output directory.
+ Them the file runIDL.com is prepared.
+ This file contains an array with all input and output paths and the IDL
+ commands to run the processing procedure.
+ The IDL procedure is not called directly.
+ To ensure that all needed functions are loaded, one first has to generate
+ a .sav file (Explained in the user documentation).
+\end_layout
+
+\begin_layout Itemize
+In fits_to_png.pro
+\begin_inset Newline newline
+\end_inset
+
+For every file, a constant background subtraction is applied and the colors
+ are adjusted in a way that the mean of the image has always the same color.
+ Then the png is written.
+\end_layout
+
+\begin_layout Section
+Web module
+\end_layout
+
+\begin_layout Standard
+The web module was made as small as possible.
+ Everything is dependend on the parameter 
+\emph on
+date
+\emph default
+, which has the structure yyyymmdd.
+ The two included files (header.php & content.php) parse this parameter and
+ display an according content.
+ If 
+\emph on
+data
+\emph default
+ is not set or is set to yyyy or yyyymm, content.php displays a 
+\begin_inset Quotes eld
+\end_inset
+
+browsePage
+\begin_inset Quotes erd
+\end_inset
+
+.
+ That means it shows a table where the user can chose a year, a month or
+ a day on the left side and a calendar widget, to chose a day directly,
+ on the right side.
+ If 
+\emph on
+date
+\emph default
+ is yyyymmdd then content.php shows the files page.
+ This page lists all fits files and (if available) a quicklook-png.
+\end_layout
+
+\end_body
+\end_document
