@@ -13,15 +13,15 @@ not stored here. They remain on the archive server.
 - `index.html`: the front page published on 21 December 2026, with the Facebook link and the 2009 pasture photograph added on 22 December 2026
 - `FHNW_HSI-en.png`: the English School of Computer Science logo used on that page
 - `index-previous.html`: the front page that was public until 21 December 2026
-- `callistoQuicklooks/`: the quicklook browser, copied from the live server
-  before any later change. The PHP files are the 2011 application by
-  Michael Haspra, with later edits by Christian Monstein.
+- `callistoQuicklooks/`: the quicklook browser. The first commit keeps the
+  2011 application by Michael Haspra, with later edits by Christian
+  Monstein. The current files are the December 2026 hardening.
 
 ## What this repository is for
 
 The first commit keeps the pages and the original PHP together, so later
 changes can be compared with the code that was running on the server.
 
-The repository now also contains a prepared hardening of the quicklook PHP.
-That change is not yet installed on the archive server. The original PHP
-remains in the first commit.
+The repository now also contains the hardened quicklook PHP, installed on
+the archive server on 22 December 2026. The original PHP remains in the
+first commit.
