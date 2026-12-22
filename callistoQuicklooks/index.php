@@ -1,10 +1,11 @@
-<!--    Main page of the callistio quicklooks homepage.
+<!--    Main page of the callisto quicklooks homepage.
 It prepares the $date string and includes a header and a content part.
 
 The webpage uses two javascript libraries jQuery and the yahoo calendar.
 
 Author: michael@haspra.ch
 Created: May 2011
+Hardened: André Csillaghy, December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -23,9 +24,20 @@ Created: May 2011
     </head>
     <body class="yui-skin-sam">
         <?php
-        /*retrieve the date string from the parameter list.
-         If the parameter is not set, the main page is displayed.*/
-        $date = $_GET["date"];
+        define('CALLISTO_QUICKLOOKS', true);
+
+        /* Accept only a missing date, or a digit date of length 4, 6, or 8. */
+        $date = '';
+        if (isset($_GET['date'])) {
+            if (is_string($_GET['date'])) {
+                $date = $_GET['date'];
+            } else {
+                $date = null;
+            }
+        }
+        if ($date !== null && $date !== '' && !preg_match('/^\d{4}(\d{2}(\d{2})?)?$/', $date)) {
+            $date = null;
+        }
         ?>
         <div id="header">
             <?php include 'header.php'?>

@@ -2,14 +2,22 @@
  * Java script file for the callisto quicklooks application.
  * Author: michael@haspra.ch
  * Created: May 2011
+ * Hardened: André Csillaghy, December 2026
  */
 
 //Shows the requested picture in the smallImage placeholder.
 //Also highlites the entry of the showed picture in the list of pictures.
 function showSmall(imageSource, imageName) {
-    $('#smallImage').html("<img src='" + imageSource + "'></img>");
+    var holder = document.getElementById('smallImage');
+    while (holder.firstChild) {
+        holder.removeChild(holder.firstChild);
+    }
+    var img = document.createElement('img');
+    img.src = imageSource;
+    holder.appendChild(img);
+
     var id = imageName.replace(/_/g, "");
-    var id = id.replace(/\./g, "");
+    id = id.replace(/\./g, "");
     var trId = "#tr" + id;
     $('.fitsEntry').each( function() {
         $(this).css('background-color', '#FFFFFF');

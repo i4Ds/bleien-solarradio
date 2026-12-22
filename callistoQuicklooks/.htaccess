@@ -1,0 +1,9 @@
+Options -Indexes
+
+<Files "header.php">
+  Require all denied
+</Files>
+
+<Files "content.php">
+  Require all denied
+</Files>
